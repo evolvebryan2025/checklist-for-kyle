@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bryan x Kyle — Meeting Recap | March 10, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --black-light: #111111;
+  --black-lighter: #1a1a1a;
+  --red: #ef4444;
+  --red-dark: #dc2626;
+  --red-glow: rgba(239, 68, 68, 0.35);
+  --red-tint: rgba(239, 68, 68, 0.08);
+  --red-border: rgba(239, 68, 68, 0.15);
+  --red-subtle: rgba(239, 68, 68, 0.03);
+  --white: #ffffff;
+  --white-90: rgba(255,255,255,0.9);
+  --white-70: rgba(255,255,255,0.7);
+  --white-50: rgba(255,255,255,0.5);
+  --white-30: rgba(255,255,255,0.3);
+  --white-15: rgba(255,255,255,0.15);
+  --white-10: rgba(255,255,255,0.1);
+  --white-05: rgba(255,255,255,0.05);
+  --white-03: rgba(255,255,255,0.03);
+  --success: #22c55e;
+  --warning: #eab308;
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@property --shimmer-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes shimmer-rotate { to { --shimmer-angle: 360deg; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes checkPop { 0% { transform: scale(0.8); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { background: var(--black); color: var(--white); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+::selection { background: rgba(239,68,68,0.3); color: var(--white); }
+
+/* ── Layout ── */
+.page { max-width: 1100px; margin: 0 auto; padding: 80px 80px 120px; }
+
+/* ── Navigation ── */
+.nav {
+  position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 4px; padding: 8px 8px 8px 24px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 60px;
+  backdrop-filter: blur(16px) saturate(120%); box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  z-index: 100;
+}
+.nav-brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  color: var(--white); margin-right: 20px; letter-spacing: -0.3px;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-brand svg { width: 28px; height: 28px; }
+.nav-link {
+  font-size: 13px; color: var(--white-50); padding: 8px 14px; border-radius: 8px;
+  transition: all 0.2s ease; cursor: pointer; text-decoration: none;
+}
+.nav-link:hover { color: var(--white); background: var(--white-05); }
+.nav-cta {
+  position: relative; display: inline-flex; align-items: center; padding: 10px 22px;
+  background: rgba(10,10,10,0.8); color: var(--white); font-size: 13px; font-weight: 600;
+  border-radius: 50px; margin-left: 8px; cursor: pointer; z-index: 1;
+  letter-spacing: 0.3px; border: none; text-decoration: none;
+}
+.nav-cta::before {
+  content: ''; position: absolute; inset: -1.5px; border-radius: 52px;
+  background: conic-gradient(from var(--shimmer-angle, 0deg), transparent 0%, var(--red) 10%, transparent 20%);
+  z-index: -2; animation: shimmer-rotate 3s linear infinite;
+}
+.nav-cta::after { content: ''; position: absolute; inset: 0; border-radius: 50px; background: rgba(10,10,10,0.9); z-index: -1; }
+
+/* ── Hero ── */
+.hero { padding: 120px 0 64px; text-align: center; animation: fadeUp 0.8s ease; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: var(--white-30);
+  padding: 8px 20px; border: 1px solid var(--white-10); border-radius: 100px;
+  text-transform: uppercase; margin-bottom: 32px;
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red-glow); animation: pulse-dot 2s ease infinite; }
+.hero-title {
+  font-family: var(--font-display); font-weight: 900; font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -2px; line-height: 1.05; margin-bottom: 16px;
+}
+.hero-title .accent {
+  background: linear-gradient(135deg, var(--red), #ff6b6b);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-meta { font-size: 15px; color: var(--white-50); margin-bottom: 8px; }
+.hero-meta strong { color: var(--white-70); font-weight: 600; }
+.hero-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--red); font-size: 14px; font-weight: 500;
+  text-decoration: none; margin-top: 16px; transition: all 0.3s ease;
+}
+.hero-link:hover { color: #ff6b6b; gap: 10px; }
+
+/* ── Progress Bar ── */
+.progress-wrap {
+  margin-top: 32px; padding: 24px 32px; background: var(--white-05);
+  border: 1px solid var(--white-10); border-radius: 16px;
+  display: flex; align-items: center; gap: 20px; max-width: 560px; margin-left: auto; margin-right: auto;
+}
+.progress-info { flex-shrink: 0; text-align: left; }
+.progress-count {
+  font-family: var(--font-display); font-weight: 900; font-size: 28px;
+  color: var(--red); letter-spacing: -1px; line-height: 1;
+}
+.progress-label { font-size: 11px; color: var(--white-30); margin-top: 2px; }
+.progress-bar-outer {
+  flex: 1; height: 8px; background: var(--white-05);
+  border-radius: 100px; overflow: hidden; position: relative;
+}
+.progress-bar-inner {
+  height: 100%; background: linear-gradient(90deg, var(--red), #ff6b6b);
+  border-radius: 100px; transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 12px rgba(239,68,68,0.3);
+  width: 0%;
+}
+.progress-pct {
+  font-family: var(--font-mono); font-size: 13px; color: var(--white-50);
+  flex-shrink: 0; min-width: 36px; text-align: right;
+}
+
+/* ── Section ── */
+.section { margin-bottom: 80px; animation: fadeUp 0.6s ease; }
+.section-label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 400;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--red);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 12px;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--red); opacity: 0.6; }
+.section-title {
+  font-family: var(--font-display); font-weight: 700; font-size: 28px;
+  letter-spacing: -0.5px; margin-bottom: 8px;
+}
+.section-progress {
+  font-family: var(--font-mono); font-size: 12px; color: var(--white-30);
+  margin-left: 12px;
+}
+.section-desc { font-size: 14px; color: var(--white-30); margin-bottom: 32px; }
+.divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--white-10), transparent); margin: 80px 0; }
+
+/* ── Metric Row ── */
+.metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 48px; }
+.metric-card {
+  padding: 28px 24px; background: var(--white-05); border: 1px solid var(--white-05);
+  border-radius: 16px; transition: all 0.3s ease;
+}
+.metric-card:hover { border-color: var(--red-border); }
+.metric-value {
+  font-family: var(--font-display); font-size: 36px; font-weight: 900;
+  color: var(--red); letter-spacing: -1px; line-height: 1; margin-bottom: 6px;
+}
+.metric-label { font-size: 12px; color: var(--white-30); letter-spacing: 0.3px; }
+
+/* ── Checkbox System ── */
+.check-item {
+  display: flex; align-items: flex-start; gap: 14px; padding: 14px 0;
+  border-bottom: 1px solid var(--white-03); cursor: pointer;
+  transition: all 0.2s ease; user-select: none;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item:hover { background: var(--white-03); margin: 0 -16px; padding: 14px 16px; border-radius: 8px; }
+.check-item.is-checked .check-text { text-decoration: line-through; color: var(--white-15); }
+.check-item.is-checked .check-owner { color: var(--white-10); }
+.check-item.is-checked .check-due { color: var(--white-10); }
+.check-item.is-checked .check-box { background: var(--red); border-color: var(--red); animation: checkPop 0.3s ease; }
+.check-item.is-checked .check-box svg { opacity: 1; }
+
+.check-box {
+  width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+  border: 1.5px solid var(--white-15); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s ease; margin-top: 1px;
+}
+.check-box svg { width: 12px; height: 12px; opacity: 0; transition: opacity 0.15s ease; stroke: var(--white); stroke-width: 2.5; fill: none; }
+.check-item:hover .check-box { border-color: var(--red-border); }
+
+.check-content { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.check-text { font-size: 14px; color: var(--white-70); flex: 1; transition: all 0.3s ease; line-height: 1.4; }
+.check-num { font-family: var(--font-mono); font-size: 11px; color: var(--white-15); flex-shrink: 0; min-width: 24px; }
+.check-owner {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 100px;
+  flex-shrink: 0; transition: all 0.3s ease; white-space: nowrap;
+}
+.check-owner--kyle { color: #60a5fa; background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.15); }
+.check-owner--bryan { color: var(--red); background: var(--red-subtle); border: 1px solid var(--red-border); }
+.check-owner--both { color: var(--warning); background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.15); }
+.check-due {
+  font-family: var(--font-mono); font-size: 11px; color: var(--white-30);
+  white-space: nowrap; flex-shrink: 0; transition: all 0.3s ease;
+}
+
+/* ── Status Tags ── */
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 100px;
+}
+.tag--done { color: var(--success); background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.15); }
+.tag--blocked { color: var(--red); background: var(--red-subtle); border: 1px solid var(--red-border); }
+
+/* ── Checklist Card (for Priority / Timeline sections) ── */
+.checklist-card {
+  padding: 32px; background: var(--white-05); border: 1px solid var(--white-10);
+  border-radius: 20px; backdrop-filter: blur(16px); position: relative; overflow: hidden;
+  transition: all 0.4s ease;
+}
+.checklist-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--white-15), transparent);
+}
+.checklist-card:hover { border-color: rgba(239,68,68,0.2); box-shadow: 0 8px 40px rgba(0,0,0,0.3); }
+
+.priority-grid { display: grid; gap: 24px; }
+.priority-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.priority-num {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.05));
+  border: 1px solid var(--red-border); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 900; font-size: 18px; color: var(--red);
+  flex-shrink: 0;
+}
+.priority-name { font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+.priority-sub { font-size: 13px; color: var(--white-30); margin-top: 2px; }
+.card-progress {
+  font-family: var(--font-mono); font-size: 11px; color: var(--white-30);
+  margin-left: auto; padding: 4px 12px; background: var(--white-03);
+  border-radius: 100px;
+}
+
+/* ── Decision Cards ── */
+.decision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.decision-card {
+  padding: 28px; background: var(--white-05); border: 1px solid var(--white-05);
+  border-radius: 16px; transition: all 0.3s ease;
+}
+.decision-card:hover { border-color: var(--red-border); }
+.decision-num {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+}
+.decision-text { font-size: 15px; color: var(--white-70); line-height: 1.5; }
+
+/* ── Quote Block ── */
+.quote-block {
+  padding: 32px 32px 32px 28px; background: linear-gradient(135deg, rgba(239,68,68,0.06), rgba(239,68,68,0.02));
+  border: 1px solid rgba(239,68,68,0.12); border-radius: 16px;
+  border-left: 3px solid var(--red); margin-bottom: 20px;
+}
+.quote-text { font-size: 15px; color: var(--white-50); line-height: 1.7; font-style: italic; margin-bottom: 12px; }
+.quote-context { font-size: 13px; color: var(--white-30); }
+.quote-context strong { color: var(--white-50); }
+.quote-timestamp { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; color: var(--red); opacity: 0.7; margin-top: 8px; }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
+  width: 1px; background: linear-gradient(180deg, var(--red), var(--white-10), var(--red));
+}
+.timeline-item { position: relative; margin-bottom: 32px; }
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-dot {
+  position: absolute; left: -29px; top: 6px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red-glow);
+  transition: all 0.3s ease;
+}
+.timeline-item.all-done .timeline-dot { background: var(--success); box-shadow: 0 0 12px rgba(34,197,94,0.35); }
+.timeline-date {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+}
+.timeline-content {
+  padding: 20px 24px; background: var(--white-05); border: 1px solid var(--white-05);
+  border-radius: 16px;
+}
+
+/* ── Blocker Checklist ── */
+.blocker-check {
+  display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+  background: var(--white-03); border: 1px solid var(--white-03);
+  border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+  transition: all 0.3s ease; user-select: none;
+}
+.blocker-check:hover { border-color: var(--red-border); }
+.blocker-check.is-checked { opacity: 0.4; }
+.blocker-check.is-checked .blocker-what { text-decoration: line-through; }
+.blocker-check.is-checked .check-box { background: var(--success); border-color: var(--success); }
+.blocker-check.is-checked .check-box svg { opacity: 1; }
+.blocker-details { flex: 1; display: grid; grid-template-columns: 1fr 180px 180px; gap: 16px; align-items: center; }
+.blocker-what { color: var(--white-70); font-size: 14px; }
+.blocker-who { font-size: 13px; color: var(--white-30); }
+.blocker-impact { font-size: 13px; color: var(--white-30); }
+
+/* ── Reset Button ── */
+.reset-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--white-30); background: none;
+  border: 1px solid var(--white-05); border-radius: 8px;
+  padding: 8px 16px; cursor: pointer; transition: all 0.2s ease;
+  margin-top: 16px;
+}
+.reset-btn:hover { border-color: var(--red-border); color: var(--red); }
+
+/* ── Footer ── */
+.footer {
+  text-align: center; padding: 48px 0 0; border-top: 1px solid var(--white-05);
+  margin-top: 48px;
+}
+.footer-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+.footer-logo svg { width: 24px; height: 24px; }
+.footer-brand { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: -0.3px; }
+.footer-text { font-size: 12px; color: var(--white-15); }
+
+@media (max-width: 768px) {
+  .page { padding: 32px 24px 80px; }
+  .nav { display: none; }
+  .hero { padding: 40px 0 48px; }
+  .metric-row { grid-template-columns: repeat(2, 1fr); }
+  .decision-grid { grid-template-columns: 1fr; }
+  .check-content { flex-wrap: wrap; }
+  .blocker-details { grid-template-columns: 1fr; gap: 4px; }
+  .progress-wrap { flex-wrap: wrap; }
+}
+
+@media print {
+  .nav { display: none; }
+  body { background: white; color: #111; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="nav">
+  <span class="nav-brand">
+    <svg viewBox="0 0 48 48" fill="none"><path d="M30 8C30 8 35 8 35 15C35 22 8 20 8 29C8 36 13 40 13 40" stroke="url(#nav-ns)" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="30" cy="8" r="5" fill="#ef4444"/><circle cx="30" cy="8" r="8" stroke="#ef4444" stroke-width="0.5" fill="none" opacity="0.2"/><circle cx="13" cy="40" r="5" fill="#ef4444"/><circle cx="13" cy="40" r="8" stroke="#ef4444" stroke-width="0.5" fill="none" opacity="0.2"/><defs><linearGradient id="nav-ns" x1="8" y1="8" x2="35" y2="40"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.8"/><stop offset="50%" stop-color="rgba(255,255,255,0.3)"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0.8"/></linearGradient></defs></svg>
+    Sumait AI
+  </span>
+  <a class="nav-link" href="#actions">Actions</a>
+  <a class="nav-link" href="#priorities">Priorities</a>
+  <a class="nav-link" href="#decisions">Decisions</a>
+  <a class="nav-link" href="#timeline">Timeline</a>
+  <a class="nav-cta" href="https://fathom.video/share/KSUmUu6W8bo2Ewtx_AeMaEbSdnxhjYz2" target="_blank">Watch Recording</a>
+</nav>
+
+<div class="page">
+
+  <!-- ══════════════════════════════════════════════
+       HERO
+       ══════════════════════════════════════════════ -->
+  <header class="hero">
+    <div class="hero-badge"><span class="dot"></span> Meeting Recap</div>
+    <h1 class="hero-title">Bryan <span class="accent">x</span> Kyle</h1>
+    <p class="hero-meta"><strong>March 10, 2026</strong> &mdash; 150 minutes</p>
+    <p class="hero-meta">Kyle Painter, CEO &mdash; Disruptors Media<br>Bryan Automate &mdash; Automation Engineer / Technical Lead</p>
+    <a class="hero-link" href="https://fathom.video/share/KSUmUu6W8bo2Ewtx_AeMaEbSdnxhjYz2" target="_blank">View Fathom Recording &rarr;</a>
+
+    <!-- ── Global Progress ── -->
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <div class="progress-count" id="globalDone">0/24</div>
+        <div class="progress-label">Items Complete</div>
+      </div>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="globalBar"></div>
+      </div>
+      <div class="progress-pct" id="globalPct">0%</div>
+    </div>
+  </header>
+
+  <!-- ── Metrics ── -->
+  <div class="metric-row">
+    <div class="metric-card">
+      <div class="metric-value" id="metricDone">1</div>
+      <div class="metric-label">Completed</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" id="metricRemaining">23</div>
+      <div class="metric-label">Remaining</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">5</div>
+      <div class="metric-label">Blockers</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value">2-3w</div>
+      <div class="metric-label">Full SOP Timeline</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       ACTION ITEMS CHECKLIST
+       ══════════════════════════════════════════════ -->
+  <section class="section" id="actions">
+    <div class="section-label">01 &mdash; Action Items</div>
+    <h2 class="section-title">Full Action Item Checklist <span class="section-progress" id="actionProgress"></span></h2>
+    <p class="section-desc">Click any item to mark it complete. Progress saves automatically in your browser.</p>
+
+    <div class="checklist-card" id="actionList">
+      <div class="check-item" data-id="a1">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">01</span>
+          <span class="check-text">Share GitHub repo link for Perdia v5-1 to Bryan</span>
+          <span class="check-owner check-owner--kyle">Kyle</span>
+          <span class="check-due">Immediately</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a2">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">02</span>
+          <span class="check-text">Clone Perdia v5-1 repo and implement spreadsheet changes</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">ASAP</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a3">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">03</span>
+          <span class="check-text">Export/send SoftWash Pros AI Receptionist presentation (HTML/PDF)</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Tonight</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a4">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">04</span>
+          <span class="check-text">Present SoftWash Pros system to client and test live on call</span>
+          <span class="check-owner check-owner--kyle">Kyle</span>
+          <span class="check-due">Tomorrow 8am</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a5">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">05</span>
+          <span class="check-text">Ask SoftWash Pros client the 10 Customer Factor clarifying questions</span>
+          <span class="check-owner check-owner--kyle">Kyle</span>
+          <span class="check-due">Tomorrow</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a6">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">06</span>
+          <span class="check-text">Get client approval, then switch Retell number to client's GoHighLevel</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">After approval</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a7">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">07</span>
+          <span class="check-text">Figure out Retell usage billing/analytics solution for SoftWash Pros</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Tomorrow</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a8">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">08</span>
+          <span class="check-text">Review the Sales Infrastructure Calculator and provide feedback</span>
+          <span class="check-owner check-owner--kyle">Kyle</span>
+          <span class="check-due">Tomorrow</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a9">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">09</span>
+          <span class="check-text">Create client onboarding intake form/funnel for software credentials</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Before Thu</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a10">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">10</span>
+          <span class="check-text">Create SOPs and scripts for each onboarding credential step (Supabase, OpenAI, OpenRouter, GHL, Retell, N8N, Webhooks)</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Before Thu</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a11">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">11</span>
+          <span class="check-text">Create HeyGen avatar clone of Kyle</span>
+          <span class="check-owner check-owner--kyle">Kyle</span>
+          <span class="check-due">Tomorrow 9am</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a12">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">12</span>
+          <span class="check-text">Generate onboarding videos using HeyGen avatar + scripts</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Wed-Thu</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a13">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">13</span>
+          <span class="check-text">Create weekly action plan/timeline as HTML checklist</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Tonight</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a14">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">14</span>
+          <span class="check-text">Rename management platform to "Disruptors Infra"</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Immediate</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a15">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">15</span>
+          <span class="check-text">Rename N8N folder to "Disruptors Infra"</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Immediate</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a16">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">16</span>
+          <span class="check-text">Set up Postgres/RAG memory for Kyle's account</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">This week</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a17">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">17</span>
+          <span class="check-text">Create branded HTML with Kyle's brand colors</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Background</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a18">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">18</span>
+          <span class="check-text">Build LinkedIn auto-repost automation (Tyler's request)</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Mar 12</span>
+        </div>
+      </div>
+      <div class="check-item is-checked" data-id="a19">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">19</span>
+          <span class="check-text">Fix Disruptor many-agents issue</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="tag tag--done">Done</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a20">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">20</span>
+          <span class="check-text">Build Disruptors Media's own Sales Infra (live chat, intake, social agents)</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">2-3 weeks</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a21">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">21</span>
+          <span class="check-text">Change meeting time to 5:30pm Kyle / 7:30am Bryan</span>
+          <span class="check-owner check-owner--both">Both</span>
+          <span class="check-due">Tomorrow</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a22">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">22</span>
+          <span class="check-text">Start looking for automation assistant candidates (Philippines)</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Begin now</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a23">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">23</span>
+          <span class="check-text">Prepare for new client onboarding Thursday (home renovation)</span>
+          <span class="check-owner check-owner--both">Both</span>
+          <span class="check-due">Thursday</span>
+        </div>
+      </div>
+      <div class="check-item" data-id="a24">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="check-content">
+          <span class="check-num">24</span>
+          <span class="check-text">Create NotebookLM explainer videos for each automation template</span>
+          <span class="check-owner check-owner--bryan">Bryan</span>
+          <span class="check-due">Future</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="reset-btn" onclick="resetAll()">Reset All Checkmarks</button>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       PRIORITIES
+       ══════════════════════════════════════════════ -->
+  <section class="section" id="priorities">
+    <div class="section-label">02 &mdash; Priority Stack</div>
+    <h2 class="section-title">Bryan's Priority Order</h2>
+    <p class="section-desc">Clear prioritization set by Kyle during the call.</p>
+
+    <div class="priority-grid">
+      <!-- Priority 1 -->
+      <div class="checklist-card" data-group="p1">
+        <div class="priority-header">
+          <div class="priority-num">1</div>
+          <div>
+            <div class="priority-name">Perdia App</div>
+            <div class="priority-sub">Clone repo and implement spreadsheet changes</div>
+          </div>
+          <span class="card-progress" data-counter="p1"></span>
+        </div>
+        <div class="check-item" data-id="p1a">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Clone Perdia v5-1 GitHub repo</span>
+            <span class="check-due">Tonight</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p1b">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Implement spreadsheet changes before client re-signs retainer</span>
+            <span class="check-due">ASAP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priority 2 -->
+      <div class="checklist-card" data-group="p2">
+        <div class="priority-header">
+          <div class="priority-num">2</div>
+          <div>
+            <div class="priority-name">Tyler's Requests</div>
+            <div class="priority-sub">LinkedIn automation + many-agents fix</div>
+          </div>
+          <span class="card-progress" data-counter="p2"></span>
+        </div>
+        <div class="check-item" data-id="p2a">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Build LinkedIn auto-repost automation (company posts &rarr; accounts repost)</span>
+            <span class="check-due">Mar 12</span>
+          </div>
+        </div>
+        <div class="check-item is-checked" data-id="p2b">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Fix Disruptor many-agents issue</span>
+            <span class="tag tag--done">Done</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priority 3 -->
+      <div class="checklist-card" data-group="p3">
+        <div class="priority-header">
+          <div class="priority-num">3</div>
+          <div>
+            <div class="priority-name">Sales Infra / Onboarding</div>
+            <div class="priority-sub">SOPs, intake forms, onboarding videos, branded assets</div>
+          </div>
+          <span class="card-progress" data-counter="p3"></span>
+        </div>
+        <div class="check-item" data-id="p3a">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Send weekly action plan/timeline (HTML checklist)</span>
+            <span class="check-due">Tonight</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p3b">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Export SoftWash Pros AI Receptionist presentation</span>
+            <span class="check-due">Tonight</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p3c">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Retell usage billing/analytics solution</span>
+            <span class="check-due">Tomorrow</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p3d">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Client onboarding intake form/funnel</span>
+            <span class="check-due">Before Thu</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p3e">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">6 SOP scripts (Supabase, OpenAI, OpenRouter, GHL, Retell, N8N)</span>
+            <span class="check-due">Before Thu</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p3f">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Rename platform &amp; N8N folder to "Disruptors Infra"</span>
+            <span class="check-due">Immediate</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p3g">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">HeyGen onboarding videos from scripts</span>
+            <span class="check-due">Wed-Thu</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p3h">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Set up Postgres/RAG memory for Kyle's account</span>
+            <span class="check-due">This week</span>
+          </div>
+        </div>
+        <div class="check-item" data-id="p3i">
+          <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+          <div class="check-content">
+            <span class="check-text">Create branded HTML with Kyle's brand colors</span>
+            <span class="check-due">Background</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       KEY DECISIONS
+       ══════════════════════════════════════════════ -->
+  <section class="section" id="decisions">
+    <div class="section-label">03 &mdash; Key Decisions</div>
+    <h2 class="section-title">What We Decided</h2>
+    <p class="section-desc">10 decisions that shape the next 2-3 weeks of execution.</p>
+
+    <div class="decision-grid">
+      <div class="decision-card"><div class="decision-num">Decision 01</div><div class="decision-text">Meeting time changed to <strong style="color:var(--white)">5:30pm Kyle / 7:30am Bryan</strong> due to daylight savings.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 02</div><div class="decision-text"><strong style="color:var(--white)">Perdia is top priority</strong> &mdash; Bryan cloning repo and making changes tonight.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 03</div><div class="decision-text">SoftWash Pros &mdash; Kyle presenting at 8am tomorrow. Transition plan: switch to <strong style="color:var(--white)">client's GHL number</strong> upon approval.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 04</div><div class="decision-text">Sales Infra management platform renamed to <strong style="color:var(--white)">"Disruptors Infra"</strong>.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 05</div><div class="decision-text"><strong style="color:var(--white)">Option 2 chosen</strong> &mdash; full client ownership of all software. Ethical model, not black-box SaaS.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 06</div><div class="decision-text"><strong style="color:var(--white)">SOPs required before any new sales</strong> &mdash; scripts and HeyGen videos for each credential step.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 07</div><div class="decision-text"><strong style="color:var(--white)">Webinar postponed 2-3 weeks</strong> until all systems are operational.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 08</div><div class="decision-text">New client Thursday &mdash; <strong style="color:var(--white)">home renovation</strong>, needs booking + follow-up automations.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 09</div><div class="decision-text">Bryan's compensation: raise to <strong style="color:var(--white)">$1,250</strong> upon Perdia completion + future commission on Sales Infra retainers.</div></div>
+      <div class="decision-card"><div class="decision-num">Decision 10</div><div class="decision-text">Automation assistants &mdash; begin recruiting in Philippines, hired under <strong style="color:var(--white)">Disruptors Media</strong>.</div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       KYLE'S DIRECTIVES
+       ══════════════════════════════════════════════ -->
+  <section class="section" id="directives">
+    <div class="section-label">04 &mdash; Client Directives</div>
+    <h2 class="section-title">Kyle's Key Statements</h2>
+    <p class="section-desc">Verbatim instructions that define our operating principles.</p>
+
+    <div style="display: grid; gap: 20px;">
+      <div class="quote-block">
+        <div class="quote-text">"I would rather build it in their softwares if it's a possible thing to do, and then they pay us on a monthly recurring revenue. I don't like the idea of they fire us, and we walk away with all the systems. I find that to be totally unethical. I find it to be a huge selling point that we don't do that."</div>
+        <div class="quote-context"><strong>Ethical Infrastructure Ownership</strong> &mdash; Core company value: build in the client's own software, not a black-box SaaS.</div>
+        <div class="quote-timestamp">0:50:40</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"Even more important than selling is the actual fulfillment, because if we can't fulfill, then I can sell all day long and it's not going to turn. So we need onboarding systems."</div>
+        <div class="quote-context"><strong>Fulfillment Over Sales</strong> &mdash; Fulfillment systems must come before any sales push.</div>
+        <div class="quote-timestamp">1:46:23</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"Bryan, yeah, legit, we need to focus on SOPs before we do anything else."</div>
+        <div class="quote-context"><strong>SOPs First</strong> &mdash; SOP creation prioritized over new sales or webinars.</div>
+        <div class="quote-timestamp">1:58:10</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"Perdia is going to be priority number one. Priority number two is whatever Tyler's asking. Priority number three is Sales Infra, all the systems that Americans and the client need to be able to install the sales infrastructure fully."</div>
+        <div class="quote-context"><strong>Clear Priority Order</strong> &mdash; Perdia &rarr; Tyler &rarr; Sales Infra.</div>
+        <div class="quote-timestamp">2:25:48</div>
+      </div>
+      <div class="quote-block">
+        <div class="quote-text">"I guess also like finish it up for us too, because I'm still not sure what I'm selling. Like, we haven't built it for us, and I want to build it for us, because we can demonstrate it for ourselves."</div>
+        <div class="quote-context"><strong>Eat Our Own Cooking</strong> &mdash; Build Disruptors Media's own Sales Infra as a live demo/proof of concept.</div>
+        <div class="quote-timestamp">2:25:48</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       TIMELINE CHECKLIST
+       ══════════════════════════════════════════════ -->
+  <section class="section" id="timeline">
+    <div class="section-label">05 &mdash; Execution Timeline</div>
+    <h2 class="section-title">Week Ahead</h2>
+    <p class="section-desc">Day-by-day deliverable schedule. Check items off as you go.</p>
+
+    <div class="timeline">
+      <div class="timeline-item" data-timeline="t1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Tonight &mdash; Mar 10 <span class="card-progress" data-counter="t1"></span></div>
+        <div class="timeline-content">
+          <div class="check-item" data-id="t1a">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Create & send weekly action plan/timeline (HTML checklist)</span></div>
+          </div>
+          <div class="check-item" data-id="t1b">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Export & send SoftWash Pros AI Receptionist presentation</span></div>
+          </div>
+          <div class="check-item" data-id="t1c">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Clone Perdia v5-1 repo</span></div>
+          </div>
+          <div class="check-item" data-id="t1d">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Begin Perdia app changes</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-timeline="t2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Tomorrow &mdash; Mar 11 <span class="card-progress" data-counter="t2"></span></div>
+        <div class="timeline-content">
+          <div class="check-item" data-id="t2a">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Figure out Retell billing/analytics for SoftWash Pros</span></div>
+          </div>
+          <div class="check-item" data-id="t2b">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Continue Perdia development</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-timeline="t3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Mar 12 &mdash; Tyler's Deadline <span class="card-progress" data-counter="t3"></span></div>
+        <div class="timeline-content">
+          <div class="check-item" data-id="t3a">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Build & deliver LinkedIn auto-repost automation</span></div>
+          </div>
+          <div class="check-item" data-id="t3b">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Create client onboarding intake form/funnel</span></div>
+          </div>
+          <div class="check-item" data-id="t3c">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Write all 6 SOP scripts (Supabase, OpenAI, OpenRouter, GHL, Retell, N8N)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-timeline="t4">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Wed-Thu &mdash; Mar 12-13 <span class="card-progress" data-counter="t4"></span></div>
+        <div class="timeline-content">
+          <div class="check-item" data-id="t4a">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Generate HeyGen onboarding videos (once Kyle's avatar is ready)</span></div>
+          </div>
+          <div class="check-item" data-id="t4b">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Prepare for new Thursday client (home renovation) &mdash; set up sub-account</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-timeline="t5">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2-3 Weeks Out <span class="card-progress" data-counter="t5"></span></div>
+        <div class="timeline-content">
+          <div class="check-item" data-id="t5a">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Build Disruptors Media's own Sales Infra (live chat, intake, social agents)</span></div>
+          </div>
+          <div class="check-item" data-id="t5b">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Create NotebookLM explainer videos for each template</span></div>
+          </div>
+          <div class="check-item" data-id="t5c">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Complete all SOPs for onboarding, CSM workflow, and internal workflow</span></div>
+          </div>
+          <div class="check-item" data-id="t5d">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Prepare for webinar relaunch</span></div>
+          </div>
+          <div class="check-item" data-id="t5e">
+            <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+            <div class="check-content"><span class="check-text">Begin recruiting automation assistant candidates</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       BLOCKERS CHECKLIST
+       ══════════════════════════════════════════════ -->
+  <section class="section" id="blockers">
+    <div class="section-label">06 &mdash; Blockers</div>
+    <h2 class="section-title">Dependencies & Blockers <span class="section-progress" id="blockerProgress"></span></h2>
+    <p class="section-desc">Check off blockers as they get resolved.</p>
+
+    <div>
+      <div style="padding: 8px 20px 8px 54px; display: grid; grid-template-columns: 1fr 180px 180px; gap: 16px; font-weight: 600; color: var(--white-30); font-size: 10px; font-family: var(--font-mono); letter-spacing: 2px; text-transform: uppercase;">
+        <span>Blocker</span>
+        <span>Waiting On</span>
+        <span>Impact</span>
+      </div>
+      <div class="blocker-check" data-id="b1">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="blocker-details">
+          <span class="blocker-what">HeyGen avatar creation</span>
+          <span class="blocker-who">Kyle &mdash; tomorrow 9am</span>
+          <span class="blocker-impact">Blocks onboarding video generation</span>
+        </div>
+      </div>
+      <div class="blocker-check" data-id="b2">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="blocker-details">
+          <span class="blocker-what">10 Customer Factor questions for SoftWash</span>
+          <span class="blocker-who">Kyle &mdash; tomorrow 8am</span>
+          <span class="blocker-impact">Blocks final bot customization</span>
+        </div>
+      </div>
+      <div class="blocker-check" data-id="b3">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="blocker-details">
+          <span class="blocker-what">SoftWash number switch approval</span>
+          <span class="blocker-who">Kyle &mdash; after client meeting</span>
+          <span class="blocker-impact">Blocks going live</span>
+        </div>
+      </div>
+      <div class="blocker-check" data-id="b4">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="blocker-details">
+          <span class="blocker-what">Thursday client GHL access & details</span>
+          <span class="blocker-who">Kyle &mdash; Thursday meeting</span>
+          <span class="blocker-impact">Blocks new client setup</span>
+        </div>
+      </div>
+      <div class="blocker-check" data-id="b5">
+        <div class="check-box"><svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.5 10.5 11.5 3.5"/></svg></div>
+        <div class="blocker-details">
+          <span class="blocker-what">Sales Infra Calculator review</span>
+          <span class="blocker-who">Kyle &mdash; tomorrow</span>
+          <span class="blocker-impact">Blocks pricing finalization</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <div class="footer-logo">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M30 8C30 8 35 8 35 15C35 22 8 20 8 29C8 36 13 40 13 40" stroke="url(#ft-ns)" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="30" cy="8" r="5" fill="#ef4444"/><circle cx="13" cy="40" r="5" fill="#ef4444"/><defs><linearGradient id="ft-ns" x1="8" y1="8" x2="35" y2="40"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.8"/><stop offset="50%" stop-color="rgba(255,255,255,0.3)"/><stop offset="100%" stop-color="#ef4444" stop-opacity="0.8"/></linearGradient></defs></svg>
+      <span class="footer-brand">SUMAIT AI</span>
+    </div>
+    <p class="footer-text">Generated March 10, 2026 &mdash; Bryan x Kyle Meeting Recap</p>
+  </div>
+
+</div>
+
+<script>
+// ── LocalStorage-backed Checklist Engine ──
+const STORAGE_KEY = 'bryan-kyle-meeting-2026-03-10';
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch { return {}; }
+}
+
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function applyState() {
+  const state = loadState();
+  document.querySelectorAll('[data-id]').forEach(el => {
+    const id = el.dataset.id;
+    if (state[id]) {
+      el.classList.add('is-checked');
+    } else {
+      el.classList.remove('is-checked');
+    }
+  });
+  updateCounters();
+}
+
+function toggleItem(id) {
+  const state = loadState();
+  state[id] = !state[id];
+  saveState(state);
+  applyState();
+}
+
+// ── Click handlers ──
+document.querySelectorAll('.check-item[data-id], .blocker-check[data-id]').forEach(el => {
+  el.addEventListener('click', () => toggleItem(el.dataset.id));
+});
+
+// ── Counter updates ──
+function updateCounters() {
+  // Global progress (action items a1-a24)
+  const total = 24;
+  let done = 0;
+  for (let i = 1; i <= 24; i++) {
+    const el = document.querySelector(`[data-id="a${i}"]`);
+    if (el && el.classList.contains('is-checked')) done++;
+  }
+  document.getElementById('globalDone').textContent = `${done}/${total}`;
+  document.getElementById('globalBar').style.width = `${(done/total)*100}%`;
+  document.getElementById('globalPct').textContent = `${Math.round((done/total)*100)}%`;
+  document.getElementById('metricDone').textContent = done;
+  document.getElementById('metricRemaining').textContent = total - done;
+
+  // Action items section progress
+  document.getElementById('actionProgress').textContent = `${done}/${total} complete`;
+
+  // Priority card counters
+  ['p1','p2','p3'].forEach(group => {
+    const card = document.querySelector(`[data-group="${group}"]`);
+    if (!card) return;
+    const items = card.querySelectorAll('.check-item[data-id]');
+    const checked = card.querySelectorAll('.check-item.is-checked[data-id]');
+    const counter = card.querySelector(`[data-counter="${group}"]`);
+    if (counter) counter.textContent = `${checked.length}/${items.length}`;
+  });
+
+  // Timeline counters
+  ['t1','t2','t3','t4','t5'].forEach(group => {
+    const section = document.querySelector(`[data-timeline="${group}"]`);
+    if (!section) return;
+    const items = section.querySelectorAll('.check-item[data-id]');
+    const checked = section.querySelectorAll('.check-item.is-checked[data-id]');
+    const counter = section.querySelector(`[data-counter="${group}"]`);
+    if (counter) counter.textContent = `${checked.length}/${items.length}`;
+    // Green dot when all done
+    if (checked.length === items.length && items.length > 0) {
+      section.classList.add('all-done');
+    } else {
+      section.classList.remove('all-done');
+    }
+  });
+
+  // Blocker progress
+  const blockerItems = document.querySelectorAll('.blocker-check[data-id]');
+  const blockerDone = document.querySelectorAll('.blocker-check.is-checked[data-id]');
+  document.getElementById('blockerProgress').textContent = `${blockerDone.length}/${blockerItems.length} resolved`;
+}
+
+function resetAll() {
+  if (confirm('Reset all checkmarks? This cannot be undone.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    applyState();
+  }
+}
+
+// ── Initialize ──
+applyState();
+</script>
+
+</body>
+</html>
